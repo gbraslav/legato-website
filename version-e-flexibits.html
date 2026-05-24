@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legato Labs | Productivity Tools for Busy Households and Families</title>
+  <meta name="description" content="Legato Labs LLC builds productivity tools for busy households and families. We are the company behind StayOnTop, an app that helps families find important tasks hiding in their inbox.">
+  <meta property="og:title" content="Legato Labs">
+  <meta property="og:description" content="Productivity tools for busy households and families.">
+  <meta property="og:url" content="https://legato-labs.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Flexibits-inspired palette adapted for Legato */
+      --ink: #1D1D1F;            /* Apple-like near-black */
+      --ink-soft: #515154;
+      --ink-mute: #86868B;
+      --line: #E5E5EA;
+      --line-soft: #F1F1F4;
+
+      --bg: #FFFFFF;
+      --bg-soft: #FBFBFD;         /* Apple/Flexibits subtle gray */
+      --bg-cream: #FFF8F1;        /* Legato warm accent */
+
+      /* Flexibits-style vivid app icon colors */
+      --coral: #FF5A4E;           /* Fantastical-ish red */
+      --coral-deep: #E94432;
+      --teal: #2BBFA9;            /* Cardhop-ish teal */
+      --teal-deep: #1FA38F;
+      --indigo: #6E5BFF;          /* Premium gradient */
+      --indigo-deep: #4E3DD9;
+      --amber: #FFB547;
+      --sky: #4EA8FF;
+      --rose: #FF7AA8;
+
+      /* Legato semantic */
+      --navy: #17233C;
+      --accent: var(--coral);
+      --accent-hover: var(--coral-deep);
+
+      --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.04), 0 1px 3px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 4px 14px rgba(17, 17, 17, 0.06), 0 2px 6px rgba(17, 17, 17, 0.04);
+      --shadow-lg: 0 24px 60px -20px rgba(20, 30, 60, 0.18), 0 8px 24px -8px rgba(20, 30, 60, 0.10);
+      --shadow-icon: 0 10px 30px -8px rgba(255, 90, 78, 0.45), 0 4px 12px -4px rgba(255, 90, 78, 0.30);
+
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+
+      --radius-pill: 999px;
+      --radius-card: 28px;
+      --radius-md: 18px;
+      --radius-icon: 22px;   /* squircle-ish */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ───────── Header ───────── */
+    .promo-bar {
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      letter-spacing: -0.005em;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 500;
+    }
+    .promo-bar a {
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      margin-left: 10px;
+      padding-bottom: 1px;
+    }
+    .promo-bar a:hover { border-color: #fff; }
+
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--rose) 100%);
+      box-shadow: 0 4px 10px -2px rgba(255,90,78,0.4);
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav-links a:hover { background: var(--line-soft); color: var(--ink); }
+    .nav-links .ico {
+      width: 18px; height: 18px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .ico.stayontop { background: linear-gradient(135deg, var(--coral), var(--coral-deep)); }
+    .ico.about { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); }
+    .ico.founders { background: linear-gradient(135deg, var(--indigo), var(--indigo-deep)); }
+    .ico.contact { background: linear-gradient(135deg, var(--amber), #E89A2A); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.005em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease, color .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px -6px rgba(255,90,78,0.55);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(255,90,78,0.55);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { background: var(--line-soft); }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #000; }
+    .btn-lg { padding: 14px 26px; font-size: 16px; }
+
+    .menu-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: #fff;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 16px; height: 1.5px; background: var(--ink);
+      position: relative;
+    }
+    .menu-toggle span::before, .menu-toggle span::after {
+      content: ""; position: absolute; left: 0; width: 16px; height: 1.5px; background: var(--ink);
+    }
+    .menu-toggle span::before { top: -5px; }
+    .menu-toggle span::after { top: 5px; }
+
+    /* ───────── Hero ───────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 96px;
+      text-align: center;
+      background:
+        radial-gradient(900px 600px at 50% -10%, rgba(255,90,78,0.10), transparent 60%),
+        radial-gradient(700px 500px at 85% 30%, rgba(110,91,255,0.10), transparent 60%),
+        radial-gradient(700px 500px at 15% 30%, rgba(43,191,169,0.08), transparent 60%),
+        var(--bg);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,90,78,0.08);
+    }
+
+    .hero-icon {
+      width: 96px; height: 96px;
+      border-radius: 26px;
+      margin: 0 auto 28px;
+      background:
+        radial-gradient(120% 100% at 30% 20%, #FF8A6E 0%, var(--coral) 45%, var(--coral-deep) 100%);
+      box-shadow: var(--shadow-icon);
+      position: relative;
+      display: grid;
+      place-items: center;
+      transform: rotate(-4deg);
+      transition: transform .3s ease;
+    }
+    .hero-icon:hover { transform: rotate(0deg) scale(1.04); }
+    .hero-icon svg { width: 50px; height: 50px; color: #fff; }
+    .hero-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 40%);
+      pointer-events: none;
+    }
+
+    h1.hero-title {
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--ink);
+      max-width: 920px;
+      margin: 0 auto 20px;
+    }
+    h1.hero-title .accent {
+      background: linear-gradient(120deg, var(--coral) 0%, var(--rose) 50%, var(--indigo) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 1.4vw, 20px);
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .hero-note {
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--ink-mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-note .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(43,191,169,0.18);
+    }
+
+    /* Product preview mock under hero */
+    .hero-mock {
+      margin: 64px auto 0;
+      max-width: 980px;
+      position: relative;
+    }
+    .mock-card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      text-align: left;
+    }
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      background: var(--bg-soft);
+    }
+    .mock-bar .dots { display: flex; gap: 6px; }
+    .mock-bar .dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #E5E5EA;
+    }
+    .mock-bar .dots span:nth-child(1) { background: #FF5F57; }
+    .mock-bar .dots span:nth-child(2) { background: #FEBC2E; }
+    .mock-bar .dots span:nth-child(3) { background: #28C840; }
+    .mock-bar .url {
+      flex: 1;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-mute);
+      background: #fff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      max-width: 320px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+    }
+    .mock-body {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      min-height: 360px;
+    }
+    .mock-inbox {
+      padding: 22px;
+      border-right: 1px solid var(--line-soft);
+      background: var(--bg-soft);
+    }
+    .mock-inbox h4, .mock-tasks h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-mute);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .inbox-row {
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+    .inbox-row .from {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--indigo), var(--sky));
+      display: grid; place-items: center;
+      color: #fff; font-weight: 700; font-size: 13px;
+    }
+    .inbox-row.r2 .from { background: linear-gradient(135deg, var(--teal), #4DD8C5); }
+    .inbox-row.r3 .from { background: linear-gradient(135deg, var(--amber), #E89A2A); }
+    .inbox-row.r4 .from { background: linear-gradient(135deg, var(--rose), var(--coral)); }
+    .inbox-row .meta { color: var(--ink-mute); font-size: 12px; }
+    .inbox-row .subject { font-weight: 600; color: var(--ink); }
+    .mock-tasks {
+      padding: 22px;
+      background: #fff;
+    }
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--line-soft);
+      font-size: 14px;
+    }
+    .task-row .check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .task-row.done .check {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .task-row.done .check::after {
+      content: "";
+      position: absolute;
+      left: 5px; top: 2px;
+      width: 6px; height: 11px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .task-row.done .label { color: var(--ink-mute); text-decoration: line-through; }
+    .task-row .tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--line-soft);
+      color: var(--ink-soft);
+    }
+    .task-row .tag.bill { background: rgba(255,90,78,0.12); color: var(--coral-deep); }
+    .task-row .tag.school { background: rgba(110,91,255,0.12); color: var(--indigo-deep); }
+    .task-row .tag.renew { background: rgba(255,181,71,0.18); color: #B8770F; }
+    .task-row .tag.reg { background: rgba(43,191,169,0.14); color: var(--teal-deep); }
+
+    .mock-tasks .label { font-weight: 500; color: var(--ink); }
+
+    /* arrow between panels */
+    .mock-arrow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px; height: 56px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      box-shadow: 0 10px 30px -8px rgba(255,90,78,0.55);
+      pointer-events: none;
+    }
+
+    /* ───────── Section header ───────── */
+    section { padding: 96px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 16px;
+    }
+    h2.section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* ───────── Premium-style "About" banner ───────── */
+    .premium {
+      padding: 96px 0;
+    }
+    .premium-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      padding: 80px 56px;
+      text-align: center;
+      color: #fff;
+      background:
+        radial-gradient(60% 100% at 20% 0%, rgba(255,255,255,0.18), transparent 60%),
+        radial-gradient(50% 80% at 100% 100%, rgba(255,255,255,0.12), transparent 60%),
+        linear-gradient(135deg, #5A48EB 0%, #6E5BFF 45%, #8C77FF 100%);
+      box-shadow: 0 30px 80px -20px rgba(78,61,217,0.5);
+    }
+    .premium-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(120px 80px at 12% 22%, rgba(255,255,255,0.22), transparent 60%),
+        radial-gradient(180px 120px at 85% 78%, rgba(255,255,255,0.16), transparent 60%);
+      pointer-events: none;
+    }
+    .premium-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+    .premium-card h2 {
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 880px;
+      margin: 0 auto 22px;
+    }
+    .premium-card p {
+      font-size: 19px;
+      line-height: 1.55;
+      max-width: 720px;
+      margin: 0 auto 32px;
+      opacity: 0.92;
+    }
+    .premium-icons {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .pi {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: grid; place-items: center;
+      color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(0,0,0,0.3);
+      transform: rotate(-3deg);
+      transition: transform .25s ease;
+    }
+    .pi:nth-child(2) { transform: rotate(0deg); }
+    .pi:nth-child(3) { transform: rotate(3deg); }
+    .pi:hover { transform: rotate(0deg) scale(1.06); }
+    .pi.coral { background: linear-gradient(135deg, #FF8A6E, var(--coral-deep)); }
+    .pi.teal { background: linear-gradient(135deg, #4DD8C5, var(--teal-deep)); }
+    .pi.amber { background: linear-gradient(135deg, #FFC97A, #E89A2A); }
+    .pi svg { width: 30px; height: 30px; }
+
+    .premium-cta {
+      display: inline-flex;
+      gap: 12px;
+    }
+    .btn-on-premium {
+      background: #fff;
+      color: var(--indigo-deep);
+    }
+    .btn-on-premium:hover { background: #F4F1FF; }
+    .btn-ghost-premium {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .btn-ghost-premium:hover { background: rgba(255,255,255,0.1); }
+
+    /* ───────── Product Spotlight ───────── */
+    .product {
+      background: var(--bg-soft);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .product-visual {
+      background: #fff;
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+      position: relative;
+    }
+    .product-visual::before {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(60% 80% at 50% 50%, rgba(255,90,78,0.16), transparent 70%);
+      z-index: -1;
+      filter: blur(20px);
+    }
+    .stay-icon {
+      width: 80px; height: 80px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FF8A6E 0%, var(--coral) 50%, var(--coral-deep) 100%);
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-icon);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .stay-icon::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 40%);
+    }
+    .stay-icon svg { width: 42px; height: 42px; color: #fff; }
+    .product-visual h3 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .product-visual .tagline {
+      color: var(--ink-mute);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .pv-task {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .pv-task .ico-sq {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: grid; place-items: center;
+      color: #fff;
+    }
+    .pv-task .ico-sq svg { width: 16px; height: 16px; }
+    .pv-task .ico-sq.bill { background: var(--coral); }
+    .pv-task .ico-sq.school { background: var(--indigo); }
+    .pv-task .ico-sq.renew { background: var(--amber); }
+    .pv-task .ico-sq.reg { background: var(--teal); }
+    .pv-task .when { margin-left: auto; font-size: 12px; color: var(--ink-mute); }
+
+    .product-copy h2 {
+      font-size: clamp(32px, 3.5vw, 44px);
+      letter-spacing: -0.028em;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .product-copy .lead {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+    }
+    .feature-list {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+    .feature-list li:last-child { border-bottom: 0; }
+    .feature-list .bullet-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: grid; place-items: center;
+      color: #fff;
+    }
+    .feature-list .bullet-icon svg { width: 16px; height: 16px; }
+    .feature-list li:nth-child(1) .bullet-icon { background: var(--coral); }
+    .feature-list li:nth-child(2) .bullet-icon { background: var(--indigo); }
+    .feature-list li:nth-child(3) .bullet-icon { background: var(--teal); }
+    .feature-list li:nth-child(4) .bullet-icon { background: var(--amber); }
+    .feature-list li strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+
+    .product-cta { display: inline-flex; gap: 12px; }
+
+    /* ───────── Feature triplet (Flexibits-style cards) ───────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .fcard {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .fcard:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .fcard .fc-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: grid; place-items: center;
+      color: #fff;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px -10px rgba(0,0,0,0.25);
+    }
+    .fcard .fc-icon svg { width: 30px; height: 30px; }
+    .fcard:nth-child(1) .fc-icon { background: linear-gradient(135deg, #FF8A6E, var(--coral-deep)); }
+    .fcard:nth-child(2) .fc-icon { background: linear-gradient(135deg, #4DD8C5, var(--teal-deep)); }
+    .fcard:nth-child(3) .fc-icon { background: linear-gradient(135deg, #8B7BFF, var(--indigo-deep)); }
+    .fcard h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .fcard p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* ───────── Founders ───────── */
+    .founders { background: var(--bg); }
+    .founders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .founder-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 36px;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .founder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .founder-avatar {
+      width: 86px; height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: var(--shadow-md);
+    }
+    .founder-card:nth-child(1) .founder-avatar {
+      background: linear-gradient(135deg, var(--indigo), var(--sky));
+    }
+    .founder-card:nth-child(2) .founder-avatar {
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+    }
+    .founder-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .founder-role {
+      font-size: 14px;
+      color: var(--ink-mute);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .founder-bio {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ───────── Beta form ───────── */
+    .beta { background: var(--bg-soft); }
+    .beta-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .beta-card h2 {
+      font-size: 32px;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .beta-card p {
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+    .beta-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .beta-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      height: 50px;
+      padding: 0 18px;
+      font-size: 15px;
+      font-family: inherit;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .beta-form input[type="email"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,90,78,0.15);
+    }
+    .beta-form .btn { height: 50px; padding: 0 24px; }
+    .privacy-note {
+      font-size: 12.5px;
+      color: var(--ink-mute);
+    }
+    .privacy-note a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); }
+    .privacy-note a:hover { color: var(--ink); text-decoration-color: var(--ink-soft); }
+
+    .form-success, .form-error {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      max-width: 480px;
+      margin: 14px auto 0;
+      font-weight: 500;
+    }
+    .form-success {
+      background: rgba(43,191,169,0.12);
+      color: var(--teal-deep);
+    }
+    .form-error {
+      background: rgba(255,90,78,0.10);
+      color: var(--coral-deep);
+    }
+    .form-success.show, .form-error.show { display: block; }
+
+    /* ───────── Contact ───────── */
+    .contact { text-align: center; }
+    .contact .section-head { margin-bottom: 32px; }
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15.5px;
+      transition: background .2s ease, transform .15s ease;
+    }
+    .contact-email:hover { background: #000; transform: translateY(-1px); }
+    .contact-email svg { width: 18px; height: 18px; }
+
+    /* ───────── Footer (Flexibits multi-column) ───────── */
+    footer.site {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      padding: 72px 0 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand .brand { margin-bottom: 16px; }
+    .footer-brand p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      max-width: 280px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      font-size: 14px;
+      color: var(--ink-soft);
+      transition: color .15s ease;
+    }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-col .ext::after {
+      content: "↗";
+      margin-left: 4px;
+      font-size: 11px;
+      color: var(--ink-mute);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--ink-mute);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-mark {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .footer-mark .brand-mark { width: 22px; height: 22px; border-radius: 6px; font-size: 11px; }
+
+    /* ───────── Cute floating stickers ───────── */
+    .hero-mock { position: relative; }
+    .sticker {
+      position: absolute;
+      width: 92px; height: 92px;
+      filter: drop-shadow(0 14px 24px rgba(20, 30, 60, 0.18));
+      z-index: 2;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+    .sticker svg { width: 100%; height: 100%; display: block; }
+    .sticker.s1 { top: -38px; left: -42px; transform: rotate(-8deg); animation-delay: 0s; }
+    .sticker.s2 { top: -28px; right: -36px; transform: rotate(7deg); animation-delay: 1.2s; }
+    .sticker.s3 { bottom: -34px; left: -28px; transform: rotate(6deg); animation-delay: 2.4s; }
+    .sticker.s4 { bottom: -42px; right: -34px; transform: rotate(-6deg); animation-delay: 3.6s; }
+    .sticker.s5 { top: 38%; right: -64px; transform: rotate(10deg); width: 70px; height: 70px; animation-delay: 1.8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+    }
+    .sticker.s1 { --r: -8deg; }
+    .sticker.s2 { --r: 7deg; }
+    .sticker.s3 { --r: 6deg; }
+    .sticker.s4 { --r: -6deg; }
+    .sticker.s5 { --r: 10deg; }
+
+    /* ───────── "Moments" scene cards ───────── */
+    .moments { background: var(--bg); }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .scene {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 26px 22px 24px;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .scene:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .scene .scene-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 160px;
+      margin: 0 auto 16px;
+      display: block;
+    }
+    .scene h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.018em;
+      margin-bottom: 6px;
+    }
+    .scene p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--scene-bg, transparent);
+      opacity: 0.5;
+      z-index: 0;
+    }
+    .scene > * { position: relative; z-index: 1; }
+    .scene.s-coral { --scene-bg: radial-gradient(120% 80% at 50% 0%, rgba(255,90,78,0.10), transparent 60%); }
+    .scene.s-teal { --scene-bg: radial-gradient(120% 80% at 50% 0%, rgba(43,191,169,0.10), transparent 60%); }
+    .scene.s-indigo { --scene-bg: radial-gradient(120% 80% at 50% 0%, rgba(110,91,255,0.10), transparent 60%); }
+    .scene.s-amber { --scene-bg: radial-gradient(120% 80% at 50% 0%, rgba(255,181,71,0.14), transparent 60%); }
+
+    /* ───────── Friendly premium icons (replacing abstract) ───────── */
+    .premium-icons .pi { background: transparent !important; box-shadow: none !important; }
+    .premium-icons .pi svg { width: 64px; height: 64px; }
+
+    /* Sparkle confetti accents */
+    .sparkle {
+      position: absolute;
+      width: 14px; height: 14px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .sparkle svg { width: 100%; height: 100%; display: block; }
+    .sparkle.sk1 { top: 18%; left: 8%; animation: twinkle 3s ease-in-out infinite; }
+    .sparkle.sk2 { top: 28%; right: 10%; animation: twinkle 3s ease-in-out infinite 1s; }
+    .sparkle.sk3 { bottom: 22%; left: 14%; animation: twinkle 3s ease-in-out infinite 2s; width: 10px; height: 10px; }
+    .sparkle.sk4 { bottom: 30%; right: 16%; animation: twinkle 3s ease-in-out infinite 0.5s; width: 18px; height: 18px; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ───────── Beta mailbox illustration ───────── */
+    .mailbox-art {
+      width: 180px; height: 140px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .mailbox-art .letter {
+      animation: letter-fly 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .mailbox-art .letter:nth-child(2) { animation-delay: 1.3s; }
+    .mailbox-art .letter:nth-child(3) { animation-delay: 2.6s; }
+    @keyframes letter-fly {
+      0%, 100% { transform: translateY(0) rotate(-4deg); opacity: 1; }
+      50% { transform: translateY(-12px) rotate(4deg); opacity: 1; }
+    }
+
+    /* ───────── Responsive ───────── */
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta .btn-ghost { display: none; }
+
+      .mock-body { grid-template-columns: 1fr; }
+      .mock-inbox { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .mock-arrow {
+        top: auto; left: 50%; transform: translateX(-50%) rotate(90deg);
+        bottom: 46%;
+      }
+
+      .product-grid { grid-template-columns: 1fr; gap: 40px; }
+      .product-visual { order: 2; }
+
+      .features-grid { grid-template-columns: 1fr; }
+      .founders-grid { grid-template-columns: 1fr; }
+      .moments-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .sticker { width: 64px; height: 64px; }
+      .sticker.s1 { top: -22px; left: -10px; }
+      .sticker.s2 { top: -22px; right: -10px; }
+      .sticker.s3 { bottom: -20px; left: -10px; }
+      .sticker.s4 { bottom: -20px; right: -10px; }
+      .sticker.s5 { display: none; }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; }
+      section { padding: 72px 0; }
+      .hero { padding: 64px 0 72px; }
+      .premium-card { padding: 56px 28px; border-radius: 28px; }
+      .beta-card { padding: 36px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .moments-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Mobile menu drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 80px 24px 32px;
+      z-index: 50;
+      transform: translateY(-100%);
+      transition: transform .3s ease;
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu li { border-bottom: 1px solid var(--line-soft); }
+    .mobile-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 4px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .mobile-menu .btn { width: 100%; margin-top: 20px; }
+    @media (max-width: 920px) { .mobile-menu { display: block; } }
+
+    /* Fade-in animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Promo bar (Flexibits-style top banner) -->
+  <div class="promo-bar">
+    StayOnTop is in private beta.
+    <a href="#beta">Request access</a>
+  </div>
+
+  <!-- Header -->
+  <header class="site">
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="Legato Labs home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        Legato Labs
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#product"><span class="ico stayontop" aria-hidden="true"></span>StayOnTop</a></li>
+          <li><a href="#about"><span class="ico about" aria-hidden="true"></span>About</a></li>
+          <li><a href="#founders"><span class="ico founders" aria-hidden="true"></span>Founders</a></li>
+          <li><a href="#contact"><span class="ico contact" aria-hidden="true"></span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#beta" class="btn btn-ghost">Request beta</a>
+        <a href="https://stayontop.app" class="btn btn-primary" target="_blank" rel="noopener">Visit StayOnTop</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a href="#product"><span class="ico stayontop" aria-hidden="true"></span>StayOnTop</a></li>
+      <li><a href="#about"><span class="ico about" aria-hidden="true"></span>About</a></li>
+      <li><a href="#founders"><span class="ico founders" aria-hidden="true"></span>Founders</a></li>
+      <li><a href="#contact"><span class="ico contact" aria-hidden="true"></span>Contact</a></li>
+    </ul>
+    <a href="https://stayontop.app" class="btn btn-primary" target="_blank" rel="noopener">Visit StayOnTop</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Legato Labs LLC</span>
+
+      <div class="hero-icon" aria-hidden="true">
+        <!-- Music-note-meets-inbox glyph -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">
+        Productivity tools for <span class="accent">busy households</span> and families.
+      </h1>
+
+      <p class="hero-sub">
+        Legato Labs is the company behind StayOnTop — an app that helps busy families catch important tasks hiding in their inbox and turn them into a simple review-and-action list.
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://stayontop.app" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          Visit StayOnTop
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost btn-lg">Contact us</a>
+      </div>
+
+      <div class="hero-note">
+        <span class="dot"></span>
+        StayOnTop is currently in private beta
+      </div>
+
+      <!-- Hero mockup -->
+      <div class="hero-mock reveal">
+
+        <!-- ✦ Cute floating stickers ✦ -->
+        <!-- Coffee mug with face -->
+        <div class="sticker s1" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Steam -->
+            <path d="M32 18 Q28 12 32 6" fill="none" stroke="#C5BFB8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 18 Q40 12 44 6" fill="none" stroke="#C5BFB8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M56 18 Q52 12 56 6" fill="none" stroke="#C5BFB8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Handle -->
+            <path d="M72 50 Q88 50 88 65 Q88 78 72 78" fill="none" stroke="#FF5A4E" stroke-width="7" stroke-linecap="round"/>
+            <!-- Mug body -->
+            <rect x="20" y="32" width="56" height="55" rx="10" fill="#FF5A4E"/>
+            <rect x="20" y="32" width="56" height="14" rx="10" fill="#E94432"/>
+            <!-- Coffee surface -->
+            <ellipse cx="48" cy="36" rx="22" ry="4" fill="#5A2E1F"/>
+            <!-- Face -->
+            <circle cx="38" cy="60" r="3.5" fill="#1D1D1F"/>
+            <circle cx="58" cy="60" r="3.5" fill="#1D1D1F"/>
+            <circle cx="38.5" cy="59" r="1" fill="#fff"/>
+            <circle cx="58.5" cy="59" r="1" fill="#fff"/>
+            <path d="M38 70 Q48 78 58 70" fill="none" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="30" cy="68" r="3.5" fill="#FFB5C5" opacity="0.7"/>
+            <circle cx="66" cy="68" r="3.5" fill="#FFB5C5" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <!-- Smiley envelope -->
+        <div class="sticker s2" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Envelope body -->
+            <rect x="10" y="26" width="80" height="58" rx="8" fill="#FFB547"/>
+            <!-- Flap shadow -->
+            <path d="M10 32 L50 60 L90 32" fill="none" stroke="#E89A2A" stroke-width="2.5"/>
+            <!-- Heart seal -->
+            <path d="M50 50 C50 47, 46 44, 43 47 C40 50, 50 58, 50 58 C50 58, 60 50, 57 47 C54 44, 50 47, 50 50 Z" fill="#FF5A4E"/>
+            <!-- Face -->
+            <circle cx="32" cy="70" r="3" fill="#1D1D1F"/>
+            <circle cx="68" cy="70" r="3" fill="#1D1D1F"/>
+            <path d="M36 76 Q50 82 64 76" fill="none" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="74" r="3" fill="#FF7AA8" opacity="0.6"/>
+            <circle cx="78" cy="74" r="3" fill="#FF7AA8" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <!-- Backpack with face -->
+        <div class="sticker s3" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top loop -->
+            <path d="M38 18 Q50 8 62 18" fill="none" stroke="#6E5BFF" stroke-width="5" stroke-linecap="round"/>
+            <!-- Bag body -->
+            <rect x="20" y="22" width="60" height="68" rx="16" fill="#6E5BFF"/>
+            <!-- Front pocket -->
+            <rect x="28" y="50" width="44" height="32" rx="8" fill="#8B7BFF"/>
+            <!-- Zipper -->
+            <line x1="30" y1="56" x2="70" y2="56" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <circle cx="68" cy="56" r="2.5" fill="#FFB547"/>
+            <!-- Face -->
+            <circle cx="40" cy="38" r="3.5" fill="#1D1D1F"/>
+            <circle cx="60" cy="38" r="3.5" fill="#1D1D1F"/>
+            <circle cx="40.5" cy="37" r="1" fill="#fff"/>
+            <circle cx="60.5" cy="37" r="1" fill="#fff"/>
+            <path d="M40 44 Q50 50 60 44" fill="none" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="42" r="3.5" fill="#FFB5C5" opacity="0.6"/>
+            <circle cx="70" cy="42" r="3.5" fill="#FFB5C5" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <!-- Heart with face -->
+        <div class="sticker s4" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 88 C20 68, 10 48, 22 32 C32 18, 46 22, 50 36 C54 22, 68 18, 78 32 C90 48, 80 68, 50 88 Z" fill="#FF7AA8"/>
+            <path d="M50 88 C20 68, 10 48, 22 32 C32 18, 46 22, 50 36 C54 22, 68 18, 78 32 C90 48, 80 68, 50 88 Z" fill="url(#hgrad)" opacity="0.4"/>
+            <defs>
+              <linearGradient id="hgrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Face -->
+            <circle cx="40" cy="48" r="3.5" fill="#1D1D1F"/>
+            <circle cx="60" cy="48" r="3.5" fill="#1D1D1F"/>
+            <circle cx="40.5" cy="47" r="1" fill="#fff"/>
+            <circle cx="60.5" cy="47" r="1" fill="#fff"/>
+            <path d="M40 58 Q50 66 60 58" fill="none" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="30" cy="56" r="4" fill="#E94432" opacity="0.4"/>
+            <circle cx="70" cy="56" r="4" fill="#E94432" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <!-- Tiny sleeping cat -->
+        <div class="sticker s5" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="50" cy="68" rx="36" ry="20" fill="#2BBFA9"/>
+            <!-- Ears -->
+            <path d="M22 48 L20 30 L36 44 Z" fill="#2BBFA9"/>
+            <path d="M78 48 L80 30 L64 44 Z" fill="#2BBFA9"/>
+            <path d="M24 44 L24 36 L31 42 Z" fill="#FF7AA8"/>
+            <path d="M76 44 L76 36 L69 42 Z" fill="#FF7AA8"/>
+            <!-- Head -->
+            <circle cx="50" cy="50" r="22" fill="#4DD8C5"/>
+            <!-- Sleepy eyes (closed, curved) -->
+            <path d="M38 50 Q42 54 46 50" fill="none" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M54 50 Q58 54 62 50" fill="none" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Nose -->
+            <path d="M48 56 L50 58 L52 56 Z" fill="#FF7AA8"/>
+            <!-- Smile -->
+            <path d="M46 60 Q50 64 54 60" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Cheeks -->
+            <circle cx="34" cy="58" r="3" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="66" cy="58" r="3" fill="#FF7AA8" opacity="0.5"/>
+            <!-- Z's -->
+            <text x="78" y="22" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#86868B">z</text>
+            <text x="86" y="14" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#86868B">z</text>
+          </svg>
+        </div>
+
+        <div class="mock-card">
+          <div class="mock-bar">
+            <span class="dots"><span></span><span></span><span></span></span>
+            <span class="url">stayontop.app</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-inbox">
+              <h4>Inbox</h4>
+              <div class="inbox-row">
+                <span class="from">PG</span>
+                <div>
+                  <div class="subject">Auto-pay receipt</div>
+                  <div class="meta">PG&amp;E · today</div>
+                </div>
+              </div>
+              <div class="inbox-row r2">
+                <span class="from">SD</span>
+                <div>
+                  <div class="subject">Field trip permission slip</div>
+                  <div class="meta">School district · 2d ago</div>
+                </div>
+              </div>
+              <div class="inbox-row r3">
+                <span class="from">DM</span>
+                <div>
+                  <div class="subject">Driver's license renewal notice</div>
+                  <div class="meta">DMV · 4d ago</div>
+                </div>
+              </div>
+              <div class="inbox-row r4">
+                <span class="from">SC</span>
+                <div>
+                  <div class="subject">Summer camp registration open</div>
+                  <div class="meta">Sunny Camp · 1w ago</div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-tasks">
+              <h4>This week</h4>
+              <div class="task-row done">
+                <span class="check"></span>
+                <span class="label">Pay PG&amp;E bill</span>
+                <span class="tag bill">Bill</span>
+              </div>
+              <div class="task-row">
+                <span class="check"></span>
+                <span class="label">Sign field trip form</span>
+                <span class="tag school">School</span>
+              </div>
+              <div class="task-row">
+                <span class="check"></span>
+                <span class="label">Renew driver's license</span>
+                <span class="tag renew">Renewal</span>
+              </div>
+              <div class="task-row">
+                <span class="check"></span>
+                <span class="label">Register kids for summer camp</span>
+                <span class="tag reg">Registration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-arrow" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About — Premium-style gradient banner -->
+  <section class="premium" id="about">
+    <div class="wrap">
+      <div class="premium-card reveal">
+        <span class="premium-eyebrow">About Legato Labs</span>
+        <div class="premium-icons" aria-hidden="true">
+          <!-- Cute house with a face -->
+          <div class="pi">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Chimney smoke -->
+              <circle cx="74" cy="20" r="3" fill="#fff" opacity="0.8"/>
+              <circle cx="80" cy="14" r="2.5" fill="#fff" opacity="0.6"/>
+              <!-- Chimney -->
+              <rect x="68" y="22" width="10" height="14" fill="#FF5A4E"/>
+              <!-- Roof -->
+              <path d="M10 50 L50 18 L90 50 Z" fill="#FF5A4E"/>
+              <path d="M10 50 L50 18 L90 50 Z" fill="#E94432" opacity="0.3"/>
+              <!-- Body -->
+              <rect x="18" y="48" width="64" height="44" rx="4" fill="#FFE9D2"/>
+              <!-- Door -->
+              <rect x="44" y="68" width="14" height="24" rx="3" fill="#8B5A3C"/>
+              <circle cx="55" cy="80" r="1.5" fill="#FFB547"/>
+              <!-- Window with face (smiling) -->
+              <rect x="26" y="58" width="14" height="14" rx="2" fill="#4EA8FF"/>
+              <line x1="33" y1="58" x2="33" y2="72" stroke="#fff" stroke-width="1"/>
+              <line x1="26" y1="65" x2="40" y2="65" stroke="#fff" stroke-width="1"/>
+              <!-- Window 2 -->
+              <rect x="62" y="58" width="14" height="14" rx="2" fill="#4EA8FF"/>
+              <line x1="69" y1="58" x2="69" y2="72" stroke="#fff" stroke-width="1"/>
+              <line x1="62" y1="65" x2="76" y2="65" stroke="#fff" stroke-width="1"/>
+              <!-- Heart on roof -->
+              <path d="M50 32 C50 30, 47 28, 45 30 C43 32, 50 38, 50 38 C50 38, 57 32, 55 30 C53 28, 50 30, 50 32 Z" fill="#fff"/>
+              <!-- Cute face on body -->
+              <circle cx="48" cy="80" r="1.8" fill="#1D1D1F"/>
+              <circle cx="56" cy="80" r="1.8" fill="#1D1D1F"/>
+            </svg>
+          </div>
+          <!-- Family holding hands -->
+          <div class="pi">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ground shadow -->
+              <ellipse cx="50" cy="92" rx="40" ry="3" fill="#000" opacity="0.15"/>
+              <!-- Parent 1 -->
+              <circle cx="26" cy="40" r="11" fill="#FFD7B5"/>
+              <!-- Hair -->
+              <path d="M16 38 Q16 28 26 28 Q36 28 36 38 Q34 32 26 32 Q18 32 16 38 Z" fill="#5A2E1F"/>
+              <!-- Body -->
+              <path d="M16 84 L18 56 Q26 50 34 56 L36 84 Z" fill="#FF5A4E"/>
+              <!-- Arm to child -->
+              <line x1="36" y1="62" x2="46" y2="68" stroke="#FFD7B5" stroke-width="4" stroke-linecap="round"/>
+              <!-- Face -->
+              <circle cx="23" cy="40" r="1.5" fill="#1D1D1F"/>
+              <circle cx="29" cy="40" r="1.5" fill="#1D1D1F"/>
+              <path d="M23 44 Q26 47 29 44" fill="none" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="19" cy="43" r="2" fill="#FF7AA8" opacity="0.5"/>
+              <circle cx="33" cy="43" r="2" fill="#FF7AA8" opacity="0.5"/>
+
+              <!-- Child -->
+              <circle cx="50" cy="56" r="8" fill="#FFD7B5"/>
+              <path d="M42 54 Q42 47 50 47 Q58 47 58 54 Q55 50 50 50 Q45 50 42 54 Z" fill="#FFB547"/>
+              <path d="M44 92 L46 68 Q50 64 54 68 L56 92 Z" fill="#FFB547"/>
+              <circle cx="48" cy="56" r="1.2" fill="#1D1D1F"/>
+              <circle cx="52" cy="56" r="1.2" fill="#1D1D1F"/>
+              <path d="M48 59 Q50 61 52 59" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="45" cy="58" r="1.5" fill="#FF7AA8" opacity="0.5"/>
+              <circle cx="55" cy="58" r="1.5" fill="#FF7AA8" opacity="0.5"/>
+              <!-- Child arms -->
+              <line x1="42" y1="68" x2="36" y2="62" stroke="#FFD7B5" stroke-width="3" stroke-linecap="round"/>
+              <line x1="58" y1="68" x2="64" y2="62" stroke="#FFD7B5" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Parent 2 -->
+              <circle cx="74" cy="40" r="11" fill="#F5C0A0"/>
+              <path d="M64 36 Q64 26 74 26 Q84 26 84 36 L84 44 Q82 36 74 36 Q66 36 64 44 Z" fill="#3A1F12"/>
+              <path d="M64 84 L66 56 Q74 50 82 56 L84 84 Z" fill="#2BBFA9"/>
+              <!-- Arm to child -->
+              <line x1="64" y1="62" x2="54" y2="68" stroke="#F5C0A0" stroke-width="4" stroke-linecap="round"/>
+              <!-- Face -->
+              <circle cx="71" cy="40" r="1.5" fill="#1D1D1F"/>
+              <circle cx="77" cy="40" r="1.5" fill="#1D1D1F"/>
+              <path d="M71 44 Q74 47 77 44" fill="none" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="67" cy="43" r="2" fill="#FF7AA8" opacity="0.5"/>
+              <circle cx="81" cy="43" r="2" fill="#FF7AA8" opacity="0.5"/>
+            </svg>
+          </div>
+          <!-- Cute puppy -->
+          <div class="pi">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Shadow -->
+              <ellipse cx="50" cy="88" rx="30" ry="3" fill="#000" opacity="0.12"/>
+              <!-- Body -->
+              <ellipse cx="50" cy="68" rx="28" ry="20" fill="#FFC97A"/>
+              <!-- Tail -->
+              <path d="M76 60 Q86 50 82 42" fill="none" stroke="#FFC97A" stroke-width="8" stroke-linecap="round"/>
+              <!-- Legs -->
+              <rect x="30" y="78" width="8" height="12" rx="3" fill="#FFC97A"/>
+              <rect x="62" y="78" width="8" height="12" rx="3" fill="#FFC97A"/>
+              <!-- Head -->
+              <circle cx="50" cy="48" r="22" fill="#FFD89A"/>
+              <!-- Ears -->
+              <ellipse cx="32" cy="38" rx="8" ry="14" fill="#E89A2A" transform="rotate(-20 32 38)"/>
+              <ellipse cx="68" cy="38" rx="8" ry="14" fill="#E89A2A" transform="rotate(20 68 38)"/>
+              <!-- Snout -->
+              <ellipse cx="50" cy="56" rx="10" ry="7" fill="#FFE9D2"/>
+              <!-- Nose -->
+              <ellipse cx="50" cy="52" rx="3" ry="2.5" fill="#1D1D1F"/>
+              <!-- Mouth -->
+              <path d="M50 56 L50 60" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M50 60 Q46 64 43 62" fill="none" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M50 60 Q54 64 57 62" fill="none" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Tongue -->
+              <path d="M48 62 Q50 66 52 62 Z" fill="#FF7AA8"/>
+              <!-- Eyes -->
+              <circle cx="40" cy="44" r="3" fill="#1D1D1F"/>
+              <circle cx="60" cy="44" r="3" fill="#1D1D1F"/>
+              <circle cx="41" cy="43" r="1" fill="#fff"/>
+              <circle cx="61" cy="43" r="1" fill="#fff"/>
+              <!-- Cheeks -->
+              <circle cx="32" cy="52" r="3" fill="#FF7AA8" opacity="0.5"/>
+              <circle cx="68" cy="52" r="3" fill="#FF7AA8" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <h2>Built for the rhythm of real life.</h2>
+        <p>
+          "Legato" means smooth and connected. That idea shapes how we build —
+          calm, practical tools that help busy households move through everyday
+          responsibilities with less friction and more clarity.
+        </p>
+        <div class="premium-cta">
+          <a href="#product" class="btn btn-on-premium btn-lg">See our first product</a>
+          <a href="#founders" class="btn btn-ghost-premium btn-lg">Meet the founders</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Spotlight -->
+  <section class="product" id="product">
+    <div class="wrap">
+      <div class="product-grid">
+        <div class="product-visual reveal" aria-hidden="true">
+          <div class="stay-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>StayOnTop</h3>
+          <p class="tagline">This week's review-and-action list</p>
+
+          <div class="pv-task">
+            <span class="ico-sq bill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            Pay water bill
+            <span class="when">Due Fri</span>
+          </div>
+          <div class="pv-task">
+            <span class="ico-sq school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            Sign permission slip
+            <span class="when">Due Mon</span>
+          </div>
+          <div class="pv-task">
+            <span class="ico-sq renew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+            Renew car registration
+            <span class="when">This month</span>
+          </div>
+          <div class="pv-task">
+            <span class="ico-sq reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            Register kids for camp
+            <span class="when">By Jun 1</span>
+          </div>
+        </div>
+
+        <div class="product-copy">
+          <span class="section-eyebrow">First product</span>
+          <h2>StayOnTop turns inbox chaos into a clear plan.</h2>
+          <p class="lead">
+            StayOnTop helps busy families find important tasks hiding in their inbox — bills, school forms, renewals, registrations, and more — and turn them into a simple review-and-action list.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <div><strong>Find what matters in your inbox</strong>Surface household tasks buried in email automatically.</div>
+            </li>
+            <li>
+              <span class="bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+              <div><strong>Review in one simple list</strong>See everything that needs attention in a clean weekly view.</div>
+            </li>
+            <li>
+              <span class="bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <div><strong>Stop missing deadlines</strong>Stay on top of forms, bills, renewals, and registrations.</div>
+            </li>
+            <li>
+              <span class="bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><strong>Get clarity, not noise</strong>Just the next steps — no overwhelm, no busywork.</div>
+            </li>
+          </ul>
+          <div class="product-cta">
+            <a href="https://stayontop.app" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Visit StayOnTop</a>
+            <a href="#beta" class="btn btn-ghost btn-lg">Request beta access</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Made for moments like these -->
+  <section class="moments">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Real life, sorted</span>
+        <h2 class="section-title">Made for moments like these.</h2>
+        <p class="section-sub">
+          The small, ordinary, beautiful chaos of a busy household — we build for all of it.
+        </p>
+      </div>
+
+      <div class="moments-grid">
+        <!-- Monday morning -->
+        <div class="scene s-coral reveal">
+          <svg class="scene-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky gradient circle background -->
+            <circle cx="100" cy="100" r="92" fill="#FFF1EC"/>
+            <!-- Sun with face -->
+            <circle cx="148" cy="58" r="22" fill="#FFB547"/>
+            <g stroke="#FFB547" stroke-width="3" stroke-linecap="round">
+              <line x1="148" y1="26" x2="148" y2="20"/>
+              <line x1="172" y1="38" x2="178" y2="32"/>
+              <line x1="180" y1="58" x2="186" y2="58"/>
+              <line x1="172" y1="78" x2="178" y2="84"/>
+            </g>
+            <circle cx="142" cy="56" r="2" fill="#1D1D1F"/>
+            <circle cx="154" cy="56" r="2" fill="#1D1D1F"/>
+            <path d="M142 64 Q148 70 154 64" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="138" cy="62" r="2.5" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="158" cy="62" r="2.5" fill="#FF7AA8" opacity="0.5"/>
+
+            <!-- Table -->
+            <rect x="20" y="150" width="160" height="6" rx="3" fill="#8B5A3C"/>
+
+            <!-- Coffee mug -->
+            <path d="M50 100 L48 145 Q50 152 60 152 L82 152 Q92 152 94 145 L92 100 Z" fill="#FF5A4E"/>
+            <ellipse cx="71" cy="100" rx="21" ry="5" fill="#5A2E1F"/>
+            <path d="M94 110 Q108 110 108 122 Q108 134 94 134" fill="none" stroke="#FF5A4E" stroke-width="5" stroke-linecap="round"/>
+            <!-- Steam -->
+            <path d="M62 85 Q58 76 62 70" fill="none" stroke="#C5BFB8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M75 85 Q71 76 75 70" fill="none" stroke="#C5BFB8" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Face on mug -->
+            <circle cx="62" cy="120" r="2.5" fill="#1D1D1F"/>
+            <circle cx="80" cy="120" r="2.5" fill="#1D1D1F"/>
+            <path d="M62 128 Q71 134 80 128" fill="none" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="54" cy="126" r="3" fill="#FFB5C5" opacity="0.6"/>
+            <circle cx="88" cy="126" r="3" fill="#FFB5C5" opacity="0.6"/>
+
+            <!-- Phone with alarm -->
+            <rect x="124" y="106" width="36" height="44" rx="6" fill="#1D1D1F"/>
+            <rect x="128" y="112" width="28" height="32" rx="2" fill="#6E5BFF"/>
+            <circle cx="142" cy="128" r="8" fill="#fff"/>
+            <line x1="142" y1="128" x2="142" y2="122" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="142" y1="128" x2="146" y2="130" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Alarm waves -->
+            <path d="M120 102 Q116 100 116 96" fill="none" stroke="#FF5A4E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M164 102 Q168 100 168 96" fill="none" stroke="#FF5A4E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Monday mornings</h3>
+          <p>Coffee in one hand, calendar in the other.</p>
+        </div>
+
+        <!-- School week -->
+        <div class="scene s-indigo reveal">
+          <svg class="scene-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="92" fill="#F1EEFF"/>
+
+            <!-- Backpack -->
+            <path d="M70 50 Q100 30 130 50" fill="none" stroke="#6E5BFF" stroke-width="5" stroke-linecap="round"/>
+            <rect x="56" y="54" width="88" height="100" rx="20" fill="#6E5BFF"/>
+            <rect x="68" y="92" width="64" height="50" rx="12" fill="#8B7BFF"/>
+            <!-- Zipper -->
+            <line x1="72" y1="100" x2="128" y2="100" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="124" cy="100" r="3.5" fill="#FFB547"/>
+            <!-- Face -->
+            <circle cx="80" cy="74" r="4" fill="#1D1D1F"/>
+            <circle cx="120" cy="74" r="4" fill="#1D1D1F"/>
+            <circle cx="81" cy="73" r="1.2" fill="#fff"/>
+            <circle cx="121" cy="73" r="1.2" fill="#fff"/>
+            <path d="M82 84 Q100 92 118 84" fill="none" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="66" cy="80" r="4" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="134" cy="80" r="4" fill="#FF7AA8" opacity="0.5"/>
+
+            <!-- Apple -->
+            <circle cx="158" cy="138" r="16" fill="#FF5A4E"/>
+            <path d="M160 122 Q164 118 166 114" fill="none" stroke="#5A8A4C" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="166" cy="120" rx="6" ry="3" fill="#7FA99B" transform="rotate(30 166 120)"/>
+            <circle cx="153" cy="136" r="2.5" fill="#fff" opacity="0.5"/>
+
+            <!-- Pencil -->
+            <g transform="rotate(-30 40 150)">
+              <rect x="20" y="146" width="40" height="8" rx="2" fill="#FFB547"/>
+              <polygon points="60,146 70,150 60,154" fill="#FFD89A"/>
+              <polygon points="68,148 70,150 68,152" fill="#1D1D1F"/>
+              <rect x="20" y="146" width="6" height="8" fill="#FF7AA8"/>
+            </g>
+          </svg>
+          <h3>School week</h3>
+          <p>Permission slips, snacks, and signatures sorted.</p>
+        </div>
+
+        <!-- Family time -->
+        <div class="scene s-teal reveal">
+          <svg class="scene-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="92" fill="#E6F8F4"/>
+
+            <!-- Couch -->
+            <rect x="20" y="130" width="160" height="40" rx="10" fill="#2BBFA9"/>
+            <rect x="20" y="120" width="160" height="20" rx="10" fill="#4DD8C5"/>
+            <rect x="14" y="130" width="14" height="50" rx="6" fill="#1FA38F"/>
+            <rect x="172" y="130" width="14" height="50" rx="6" fill="#1FA38F"/>
+
+            <!-- Person 1 (parent) -->
+            <circle cx="64" cy="100" r="18" fill="#FFD7B5"/>
+            <path d="M46 96 Q46 82 64 82 Q82 82 82 96 Q78 88 64 88 Q50 88 46 96 Z" fill="#5A2E1F"/>
+            <path d="M48 130 L52 110 Q64 104 76 110 L80 130 Z" fill="#FF5A4E"/>
+            <circle cx="60" cy="100" r="2" fill="#1D1D1F"/>
+            <circle cx="68" cy="100" r="2" fill="#1D1D1F"/>
+            <path d="M60 106 Q64 110 68 106" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="54" cy="104" r="3" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="74" cy="104" r="3" fill="#FF7AA8" opacity="0.5"/>
+
+            <!-- Kid (smaller, between) -->
+            <circle cx="100" cy="110" r="14" fill="#FFD7B5"/>
+            <path d="M86 108 Q86 96 100 96 Q114 96 114 108 Q110 102 100 102 Q90 102 86 108 Z" fill="#FFB547"/>
+            <path d="M88 130 L90 118 Q100 114 110 118 L112 130 Z" fill="#FFB547"/>
+            <circle cx="97" cy="110" r="1.8" fill="#1D1D1F"/>
+            <circle cx="103" cy="110" r="1.8" fill="#1D1D1F"/>
+            <path d="M97 115 Q100 118 103 115" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="92" cy="113" r="2.5" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="108" cy="113" r="2.5" fill="#FF7AA8" opacity="0.5"/>
+
+            <!-- Person 2 (parent) -->
+            <circle cx="136" cy="100" r="18" fill="#F5C0A0"/>
+            <path d="M118 94 Q118 80 136 80 Q154 80 154 94 L154 106 Q150 96 136 96 Q122 96 118 106 Z" fill="#3A1F12"/>
+            <path d="M120 130 L124 110 Q136 104 148 110 L152 130 Z" fill="#6E5BFF"/>
+            <circle cx="132" cy="100" r="2" fill="#1D1D1F"/>
+            <circle cx="140" cy="100" r="2" fill="#1D1D1F"/>
+            <path d="M132 106 Q136 110 140 106" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="126" cy="104" r="3" fill="#FF7AA8" opacity="0.5"/>
+            <circle cx="146" cy="104" r="3" fill="#FF7AA8" opacity="0.5"/>
+
+            <!-- Hearts above -->
+            <path d="M100 56 C100 53, 96 50, 93 53 C90 56, 100 64, 100 64 C100 64, 110 56, 107 53 C104 50, 100 53, 100 56 Z" fill="#FF5A4E"/>
+            <path d="M70 40 C70 38, 67.5 36, 65.5 38 C63.5 40, 70 45, 70 45 C70 45, 76.5 40, 74.5 38 C72.5 36, 70 38, 70 40 Z" fill="#FF7AA8" opacity="0.7"/>
+            <path d="M130 36 C130 34, 127.5 32, 125.5 34 C123.5 36, 130 41, 130 41 C130 41, 136.5 36, 134.5 34 C132.5 32, 130 34, 130 36 Z" fill="#FF7AA8" opacity="0.7"/>
+          </svg>
+          <h3>Family time</h3>
+          <p>Less mental load, more moments together.</p>
+        </div>
+
+        <!-- Weekend planning -->
+        <div class="scene s-amber reveal">
+          <svg class="scene-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="92" fill="#FFF6E6"/>
+
+            <!-- Calendar -->
+            <rect x="40" y="50" width="120" height="110" rx="14" fill="#fff" stroke="#FFB547" stroke-width="3"/>
+            <rect x="40" y="50" width="120" height="28" rx="14" fill="#FFB547"/>
+            <rect x="40" y="68" width="120" height="10" fill="#FFB547"/>
+            <!-- Calendar rings -->
+            <rect x="64" y="42" width="6" height="20" rx="3" fill="#E89A2A"/>
+            <rect x="130" y="42" width="6" height="20" rx="3" fill="#E89A2A"/>
+            <!-- Calendar grid -->
+            <g fill="#F1F1F4">
+              <rect x="50" y="86" width="14" height="14" rx="3"/>
+              <rect x="68" y="86" width="14" height="14" rx="3"/>
+              <rect x="86" y="86" width="14" height="14" rx="3"/>
+              <rect x="104" y="86" width="14" height="14" rx="3"/>
+              <rect x="122" y="86" width="14" height="14" rx="3"/>
+              <rect x="140" y="86" width="14" height="14" rx="3"/>
+              <rect x="50" y="104" width="14" height="14" rx="3"/>
+              <rect x="68" y="104" width="14" height="14" rx="3"/>
+              <rect x="104" y="104" width="14" height="14" rx="3"/>
+              <rect x="122" y="104" width="14" height="14" rx="3"/>
+              <rect x="140" y="104" width="14" height="14" rx="3"/>
+              <rect x="50" y="122" width="14" height="14" rx="3"/>
+              <rect x="68" y="122" width="14" height="14" rx="3"/>
+              <rect x="86" y="122" width="14" height="14" rx="3"/>
+              <rect x="104" y="122" width="14" height="14" rx="3"/>
+              <rect x="140" y="122" width="14" height="14" rx="3"/>
+            </g>
+            <!-- Highlighted day with face -->
+            <rect x="86" y="104" width="14" height="14" rx="3" fill="#FF5A4E"/>
+            <circle cx="91" cy="111" r="1" fill="#fff"/>
+            <circle cx="95" cy="111" r="1" fill="#fff"/>
+            <path d="M91 114 Q93 116 95 114" fill="none" stroke="#fff" stroke-width="0.8" stroke-linecap="round"/>
+            <!-- Other highlight -->
+            <rect x="122" y="104" width="14" height="14" rx="3" fill="#2BBFA9"/>
+            <path d="M126 112 L129 115 L133 110" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Sparkles -->
+            <g fill="#FFB547">
+              <path d="M30 80 L32 84 L36 86 L32 88 L30 92 L28 88 L24 86 L28 84 Z"/>
+              <path d="M170 130 L172 134 L176 136 L172 138 L170 142 L168 138 L164 136 L168 134 Z"/>
+              <path d="M168 60 L169 62 L171 63 L169 64 L168 66 L167 64 L165 63 L167 62 Z"/>
+            </g>
+          </svg>
+          <h3>Weekends, planned</h3>
+          <p>Soccer, birthdays, brunches — handled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we believe (feature triplet) -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">What we believe</span>
+        <h2 class="section-title">Calm products, made with care.</h2>
+        <p class="section-sub">
+          We build for the small responsibilities that quietly keep a household running — with the same craft and polish you'd expect from the apps you love.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="fcard reveal">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Designed for real life</h3>
+          <p>Our products fit the actual rhythm of a busy household — not an idealized productivity fantasy.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Privacy first</h3>
+          <p>Your inbox is personal. We use the minimum data needed to surface what matters — nothing more.</p>
+        </div>
+        <div class="fcard reveal">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Made by a small team</h3>
+          <p>We're a focused team that ships thoughtful software and answers our own support email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section class="founders" id="founders">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Founders</span>
+        <h2 class="section-title">Founded by Gabriel and Stephanie Braslavsky.</h2>
+        <p class="section-sub">
+          Legato Labs was founded to build practical tools for the everyday coordination that families and busy households manage behind the scenes.
+        </p>
+      </div>
+      <div class="founders-grid">
+        <div class="founder-card reveal">
+          <div class="founder-avatar">GB</div>
+          <h3>Gabriel Braslavsky</h3>
+          <div class="founder-role">Co-Founder · Product &amp; Engineering</div>
+          <p class="founder-bio">
+            Gabriel brings software engineering leadership, product development, and AI-driven technology strategy experience to Legato Labs. He focuses on building practical tools that turn complex workflows into simple, useful products.
+          </p>
+        </div>
+        <div class="founder-card reveal">
+          <div class="founder-avatar">SB</div>
+          <h3>Stephanie Braslavsky</h3>
+          <div class="founder-role">Co-Founder · Operations &amp; Experience</div>
+          <p class="founder-bio">
+            Stephanie brings operations, productivity, and real-world household coordination perspective to Legato Labs. She helps shape products around practical routines, clear workflows, and the needs of busy families.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beta access -->
+  <section class="beta" id="beta">
+    <div class="wrap">
+      <div class="beta-card reveal">
+        <!-- Cute mailbox with flying smiley letters -->
+        <svg class="mailbox-art" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Flying letters with faces -->
+          <g class="letter">
+            <rect x="20" y="20" width="36" height="26" rx="4" fill="#FFB547"/>
+            <path d="M20 22 L38 36 L56 22" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="30" cy="38" r="1.2" fill="#1D1D1F"/>
+            <circle cx="46" cy="38" r="1.2" fill="#1D1D1F"/>
+            <path d="M32 41 Q38 44 44 41" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="letter">
+            <rect x="60" y="8" width="36" height="26" rx="4" fill="#FF7AA8"/>
+            <path d="M60 10 L78 24 L96 10" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="70" cy="26" r="1.2" fill="#1D1D1F"/>
+            <circle cx="86" cy="26" r="1.2" fill="#1D1D1F"/>
+            <path d="M72 29 Q78 32 84 29" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="letter">
+            <rect x="100" y="20" width="36" height="26" rx="4" fill="#4DD8C5"/>
+            <path d="M100 22 L118 36 L136 22" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="110" cy="38" r="1.2" fill="#1D1D1F"/>
+            <circle cx="126" cy="38" r="1.2" fill="#1D1D1F"/>
+            <path d="M112 41 Q118 44 124 41" fill="none" stroke="#1D1D1F" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Pole -->
+          <rect x="96" y="100" width="8" height="56" rx="2" fill="#8B5A3C"/>
+          <!-- Mailbox body -->
+          <path d="M60 70 Q60 60 70 60 L130 60 Q140 60 140 70 L140 110 L60 110 Z" fill="#6E5BFF"/>
+          <path d="M60 110 L140 110 L140 116 L60 116 Z" fill="#4E3DD9"/>
+          <!-- Mailbox door (rounded front) -->
+          <rect x="92" y="78" width="44" height="22" rx="4" fill="#4E3DD9"/>
+          <circle cx="100" cy="89" r="2.5" fill="#FFB547"/>
+          <!-- Flag (up = mail!) -->
+          <rect x="138" y="72" width="4" height="22" rx="1" fill="#FF5A4E"/>
+          <path d="M142 72 L158 76 L142 82 Z" fill="#FF5A4E"/>
+          <!-- Face on the mailbox -->
+          <circle cx="72" cy="78" r="2.5" fill="#fff"/>
+          <circle cx="82" cy="78" r="2.5" fill="#fff"/>
+          <circle cx="72" cy="78" r="1.2" fill="#1D1D1F"/>
+          <circle cx="82" cy="78" r="1.2" fill="#1D1D1F"/>
+          <path d="M70 86 Q77 92 84 86" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="64" cy="84" r="3" fill="#FF7AA8" opacity="0.6"/>
+        </svg>
+        <h2>Interested in StayOnTop?</h2>
+        <p>
+          StayOnTop is currently in private beta. Share your email and we'll follow up when we're ready to invite more families.
+        </p>
+        <form class="beta-form" id="betaForm" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          <button type="submit" class="btn btn-primary" id="betaSubmit">Request beta access</button>
+        </form>
+        <p class="privacy-note">
+          We'll only use your email to follow up about StayOnTop beta access. See our <a href="#privacy">Privacy Policy</a>.
+        </p>
+        <div class="form-success" id="formSuccess" role="status">Thanks — we'll be in touch.</div>
+        <div class="form-error" id="formError" role="alert">Something went wrong. Please try again or email contact@legato-labs.com.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Get in touch</span>
+        <h2 class="section-title">Contact Legato Labs.</h2>
+        <p class="section-sub">
+          For questions about Legato Labs or StayOnTop, we'd love to hear from you.
+        </p>
+      </div>
+      <a href="mailto:contact@legato-labs.com" class="contact-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        contact@legato-labs.com
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            Legato Labs
+          </a>
+          <p>Productivity tools for busy households and families.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Legato Labs</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#founders">Founders</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="https://stayontop.app" class="ext" target="_blank" rel="noopener">StayOnTop</a></li>
+            <li><a href="#beta">Beta access</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#privacy">Privacy FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@legato-labs.com">Email us</a></li>
+            <li><a href="#beta">Mailing list</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-mark">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Copyright © 2026 Legato Labs LLC. United States.</span>
+        </div>
+        <div>All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    toggle?.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // Beta form
+    const form = document.getElementById('betaForm');
+    const success = document.getElementById('formSuccess');
+    const error = document.getElementById('formError');
+    const submitBtn = document.getElementById('betaSubmit');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.classList.remove('show');
+      error.classList.remove('show');
+      const email = document.getElementById('email').value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!valid) {
+        error.textContent = 'Please enter a valid email address.';
+        error.classList.add('show');
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request beta access';
+        form.reset();
+        success.textContent = "Thanks — we'll be in touch.";
+        success.classList.add('show');
+      }, 700);
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

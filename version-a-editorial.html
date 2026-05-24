@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legato Labs | Productivity Tools for Busy Households and Families</title>
+  <meta name="description" content="Legato Labs LLC builds productivity tools for busy households and families. We are the company behind StayOnTop, an app that helps families find important tasks hiding in their inbox.">
+  <meta property="og:title" content="Legato Labs">
+  <meta property="og:description" content="Productivity tools for busy households and families.">
+  <meta property="og:url" content="https://legato-labs.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #17233C;
+      --navy-deep: #0F1826;
+      --coral: #F27A5E;
+      --coral-hover: #E0664A;
+      --bg: #FFF8F1;
+      --bg-cream: #F8EFE4;
+      --bg-blue: #EEF5FF;
+      --sage: #7FA99B;
+      --text: #162033;
+      --text-muted: #5E6675;
+      --border: #E7DDD2;
+      --white: #FFFFFF;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 248, 241, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; align-items: center; gap: 32px; }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--navy); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      background: var(--coral);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--coral-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 20px;
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-1px); }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mobile-menu-btn span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 32px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .mobile-nav a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav .btn-primary {
+      margin-top: 16px;
+      justify-content: center;
+      font-size: 15px;
+      padding: 12px 20px;
+    }
+
+    /* ── Sections ── */
+    .section { padding: 112px 32px; }
+    .section-alt { background: var(--bg-cream); }
+    .section-blue { background: var(--bg-blue); }
+    .section-navy { background: var(--navy); color: var(--white); }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+    .container-narrow { max-width: 760px; margin: 0 auto; }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 16px;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 120px 32px 96px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-content {}
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 58px;
+      line-height: 1.08;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      max-width: 480px;
+    }
+
+    .hero-support {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hero-ctas .btn-primary { padding: 14px 28px; font-size: 15px; }
+    .hero-ctas .btn-secondary { padding: 14px 28px; font-size: 15px; }
+
+    .beta-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* SVG Hero Illustration */
+    .hero-svg { width: 100%; max-width: 460px; }
+
+    /* ── About ── */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-accent {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .about-accent-line {
+      width: 3px;
+      height: 48px;
+      background: var(--coral);
+      border-radius: 2px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1.12;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-navy h2 { color: var(--white); }
+
+    .about-body p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .legato-callout {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sage);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-style: italic;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      margin-top: 28px;
+    }
+
+    /* ── Product ── */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .product-content h2 { margin-bottom: 20px; }
+
+    .product-content p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .feature-list li::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      background: var(--coral);
+      border-radius: 50%;
+      margin-top: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .product-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Product UI mockup */
+    .product-mockup {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(23,35,60,0.06);
+    }
+
+    .mockup-header {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inbox-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+    .inbox-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .inbox-dot {
+      width: 8px; height: 8px; min-width: 8px;
+      border-radius: 50%;
+    }
+
+    .inbox-item-text { font-size: 13px; font-weight: 500; color: var(--text); }
+    .inbox-item-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .mockup-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-blue);
+      border-radius: 10px;
+      border: 1px solid rgba(23,35,60,0.08);
+    }
+
+    .task-check {
+      width: 20px; height: 20px; min-width: 20px;
+      border-radius: 5px;
+      border: 2px solid var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-item-text { font-size: 13px; font-weight: 500; color: var(--navy); }
+
+    /* ── Founders ── */
+    .founders-intro {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 56px;
+      max-width: 600px;
+    }
+
+    .founder-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .founder-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .founder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(23,35,60,0.08);
+    }
+
+    .founder-initial {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .founder-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .founder-bio {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ── Beta Form ── */
+    .beta-layout {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .beta-layout h2 { margin-bottom: 16px; }
+
+    .beta-body {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .form-input {
+      flex: 1;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(242,122,94,0.12);
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input.error { border-color: #E05252; }
+
+    .form-submit {
+      padding: 14px 24px;
+      white-space: nowrap;
+    }
+
+    .form-privacy {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .form-privacy a { color: var(--text-muted); text-decoration: underline; }
+
+    .form-success {
+      display: none;
+      padding: 20px 28px;
+      background: #F0F9F5;
+      border: 1px solid #C0E0D0;
+      border-radius: 12px;
+      color: #2A6B4E;
+      font-weight: 500;
+      font-size: 16px;
+      text-align: center;
+    }
+    .form-error-msg {
+      display: none;
+      font-size: 13px;
+      color: #C0392B;
+      text-align: left;
+      margin-top: -6px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Contact ── */
+    .contact-content {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact-content h2 { color: var(--white); margin-bottom: 16px; }
+
+    .contact-body {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--coral);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(242,122,94,0.4);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .contact-email:hover { border-color: var(--coral); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255,255,255,0.6);
+      padding: 56px 32px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .wordmark { color: rgba(255,255,255,0.9); font-size: 18px; }
+    .footer-tagline {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 8px;
+      max-width: 260px;
+      line-height: 1.55;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+    /* ── Animations ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+
+      h1 { font-size: 40px; }
+      h2 { font-size: 34px; }
+      .section { padding: 72px 24px; }
+      #hero { padding: 80px 24px 64px; }
+
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .hero-visual { order: -1; }
+      .hero-svg { max-width: 360px; }
+      h1 { font-size: 38px; }
+      .hero-sub { font-size: 17px; }
+
+      .about-layout { grid-template-columns: 1fr; gap: 40px; }
+      .product-layout { grid-template-columns: 1fr; gap: 48px; }
+      .founder-cards { grid-template-columns: 1fr; }
+
+      .form-row { flex-direction: column; }
+      .form-submit { width: 100%; justify-content: center; }
+
+      .footer-top { flex-direction: column; gap: 32px; }
+      .footer-links { flex-wrap: wrap; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      .header-inner { padding: 0 24px; }
+      .footer-inner { }
+      .mobile-nav { display: none; }
+      .mobile-nav.open { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 34px; }
+      h2 { font-size: 28px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas a, .hero-ctas button { width: 100%; justify-content: center; text-align: center; }
+      .product-ctas { flex-direction: column; }
+      .product-ctas a { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="wordmark" aria-label="Legato Labs home">Legato Labs</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#product">Products</a>
+      <a href="#founders">Founders</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://stayontop.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit StayOnTop</a>
+    <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#product">Products</a>
+    <a href="#founders">Founders</a>
+    <a href="#contact">Contact</a>
+    <a href="https://stayontop.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit StayOnTop</a>
+  </nav>
+</header>
+
+<!-- ── Hero ── -->
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="hero-grid">
+    <div class="hero-content fade-in">
+      <p class="hero-eyebrow">Legato Labs LLC</p>
+      <h1 id="hero-heading">Productivity tools for busy households and families.</h1>
+      <p class="hero-sub">Legato Labs is the company behind StayOnTop, an app that helps busy families catch important tasks hiding in their inbox and turn them into a simple review-and-action list.</p>
+      <p class="hero-support">We build calm, practical tools that help everyday life feel a little more organized.</p>
+      <div class="hero-ctas">
+        <a href="https://stayontop.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit StayOnTop</a>
+        <a href="#contact" class="btn-secondary">Contact us</a>
+      </div>
+      <p class="beta-note">StayOnTop is currently in private beta.</p>
+    </div>
+    <div class="hero-visual fade-in" style="animation-delay: 0.15s;">
+      <!-- Hero illustration: inbox-to-task flow -->
+      <svg class="hero-svg" viewBox="0 0 460 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Background card -->
+        <rect x="20" y="20" width="420" height="340" rx="24" fill="#FFFFFF" stroke="#E7DDD2" stroke-width="1.5"/>
+
+        <!-- Left column: inbox items -->
+        <text x="44" y="60" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#5E6675" letter-spacing="0.08em">INBOX</text>
+
+        <!-- Inbox item 1 -->
+        <rect x="36" y="72" width="168" height="56" rx="10" fill="#FFF8F1" stroke="#E7DDD2" stroke-width="1"/>
+        <circle cx="56" cy="100" r="5" fill="#F27A5E"/>
+        <text x="68" y="96" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#162033">Water bill due</text>
+        <text x="68" y="112" font-family="DM Sans, sans-serif" font-size="11" fill="#5E6675">City Utilities</text>
+
+        <!-- Inbox item 2 -->
+        <rect x="36" y="138" width="168" height="56" rx="10" fill="#FFF8F1" stroke="#E7DDD2" stroke-width="1"/>
+        <circle cx="56" cy="166" r="5" fill="#7FA99B"/>
+        <text x="68" y="162" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#162033">School form</text>
+        <text x="68" y="178" font-family="DM Sans, sans-serif" font-size="11" fill="#5E6675">Lincoln Elementary</text>
+
+        <!-- Inbox item 3 -->
+        <rect x="36" y="204" width="168" height="56" rx="10" fill="#FFF8F1" stroke="#E7DDD2" stroke-width="1"/>
+        <circle cx="56" cy="232" r="5" fill="#17233C"/>
+        <text x="68" y="228" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#162033">Insurance renewal</text>
+        <text x="68" y="244" font-family="DM Sans, sans-serif" font-size="11" fill="#5E6675">State Farm</text>
+
+        <!-- Inbox item 4 -->
+        <rect x="36" y="270" width="168" height="56" rx="10" fill="#FFF8F1" stroke="#E7DDD2" stroke-width="1"/>
+        <circle cx="56" cy="298" r="5" fill="#F27A5E" opacity="0.5"/>
+        <text x="68" y="294" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#162033">HOA fee</text>
+        <text x="68" y="310" font-family="DM Sans, sans-serif" font-size="11" fill="#5E6675">Community Assoc.</text>
+
+        <!-- Arrow / flow indicator -->
+        <line x1="214" y1="190" x2="248" y2="190" stroke="#E7DDD2" stroke-width="1.5"/>
+        <path d="M244 184 L252 190 L244 196" stroke="#F27A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right column: task list -->
+        <text x="264" y="60" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#5E6675" letter-spacing="0.08em">ACTION LIST</text>
+
+        <!-- Task 1 -->
+        <rect x="256" y="72" width="164" height="52" rx="10" fill="#EEF5FF" stroke="rgba(23,35,60,0.08)" stroke-width="1"/>
+        <rect x="272" y="90" width="16" height="16" rx="4" stroke="#F27A5E" stroke-width="1.5" fill="none"/>
+        <text x="296" y="101" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#17233C">Pay water bill</text>
+        <text x="296" y="114" font-family="DM Sans, sans-serif" font-size="10" fill="#5E6675">Due in 4 days</text>
+
+        <!-- Task 2 -->
+        <rect x="256" y="134" width="164" height="52" rx="10" fill="#EEF5FF" stroke="rgba(23,35,60,0.08)" stroke-width="1"/>
+        <rect x="272" y="152" width="16" height="16" rx="4" stroke="#F27A5E" stroke-width="1.5" fill="none"/>
+        <text x="296" y="163" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#17233C">Sign school form</text>
+        <text x="296" y="176" font-family="DM Sans, sans-serif" font-size="10" fill="#5E6675">Return by Friday</text>
+
+        <!-- Task 3 -->
+        <rect x="256" y="196" width="164" height="52" rx="10" fill="#EEF5FF" stroke="rgba(23,35,60,0.08)" stroke-width="1"/>
+        <!-- Checked task -->
+        <rect x="272" y="214" width="16" height="16" rx="4" fill="#F27A5E" stroke="#F27A5E" stroke-width="1.5"/>
+        <path d="M276 222 L280 226 L285 219" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="296" y="225" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#17233C" text-decoration="line-through" opacity="0.5">Renew insurance</text>
+        <text x="296" y="238" font-family="DM Sans, sans-serif" font-size="10" fill="#5E6675">Done ✓</text>
+
+        <!-- Task 4 -->
+        <rect x="256" y="258" width="164" height="52" rx="10" fill="#EEF5FF" stroke="rgba(23,35,60,0.08)" stroke-width="1"/>
+        <rect x="272" y="276" width="16" height="16" rx="4" stroke="#F27A5E" stroke-width="1.5" fill="none"/>
+        <text x="296" y="287" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#17233C">HOA payment</text>
+        <text x="296" y="300" font-family="DM Sans, sans-serif" font-size="10" fill="#5E6675">This month</text>
+
+        <!-- Legato curves -->
+        <path d="M190 140 Q228 155 210 190" stroke="#F27A5E" stroke-width="1.5" opacity="0.3" fill="none" stroke-dasharray="4 4"/>
+        <path d="M195 200 Q230 190 212 230" stroke="#7FA99B" stroke-width="1.5" opacity="0.3" fill="none" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ── -->
+<section id="about" class="section section-alt" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-layout fade-in">
+      <div>
+        <div class="about-accent">
+          <div class="about-accent-line"></div>
+          <p class="eyebrow" style="margin-bottom: 0;">About</p>
+        </div>
+        <h2 id="about-heading">Built for the rhythm of real life.</h2>
+      </div>
+      <div class="about-body">
+        <p>Legato Labs builds productivity tools for busy households and families. Our products are designed for the real responsibilities that pile up quietly — bills, forms, renewals, registrations, appointments, reminders, and the small tasks that keep life moving.</p>
+        <div class="legato-callout">
+          "Legato" means smooth and connected. That idea shapes how we build: tools that reduce friction, connect the dots, and help families move through daily responsibilities with more clarity.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Product ── -->
+<section id="product" class="section" aria-labelledby="product-heading">
+  <div class="container">
+    <div class="product-layout fade-in">
+      <div class="product-content">
+        <p class="eyebrow">First product</p>
+        <h2 id="product-heading">StayOnTop</h2>
+        <p>StayOnTop helps busy families find important tasks hiding in their inbox — bills, school forms, renewals, registrations, and more — and turn them into a simple review-and-action list.</p>
+        <p>It is currently in private beta as we refine the product with early users.</p>
+        <ul class="feature-list" aria-label="StayOnTop features">
+          <li>Find important household tasks buried in email.</li>
+          <li>Review what needs attention in one simple list.</li>
+          <li>Reduce missed deadlines for forms, bills, renewals, and registrations.</li>
+          <li>Create more clarity around what needs to happen next.</li>
+        </ul>
+        <div class="product-ctas">
+          <a href="https://stayontop.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit StayOnTop</a>
+          <a href="#beta" class="btn-secondary">Request beta access</a>
+        </div>
+      </div>
+      <div class="product-mockup" aria-hidden="true">
+        <div class="mockup-header">Inbox</div>
+        <div class="inbox-items">
+          <div class="inbox-item">
+            <div class="inbox-dot" style="background:#F27A5E;"></div>
+            <div>
+              <div class="inbox-item-text">Water bill — due soon</div>
+              <div class="inbox-item-sub">City Utilities · Today</div>
+            </div>
+          </div>
+          <div class="inbox-item">
+            <div class="inbox-dot" style="background:#7FA99B;"></div>
+            <div>
+              <div class="inbox-item-text">Field trip permission form</div>
+              <div class="inbox-item-sub">Lincoln Elementary · Yesterday</div>
+            </div>
+          </div>
+          <div class="inbox-item">
+            <div class="inbox-dot" style="background:#17233C;"></div>
+            <div>
+              <div class="inbox-item-text">Auto insurance renewal</div>
+              <div class="inbox-item-sub">State Farm · 2 days ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="#F27A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:12px; color:var(--text-muted);">StayOnTop finds what needs action</span>
+        </div>
+        <div class="mockup-header" style="margin-top: 4px;">Your action list</div>
+        <div class="task-list">
+          <div class="task-item">
+            <div class="task-check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5l2.5 2.5L8 3" stroke="#F27A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-item-text">Pay water bill · Due in 3 days</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check"></div>
+            <div class="task-item-text">Return field trip form · By Friday</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check"></div>
+            <div class="task-item-text">Review insurance renewal · Next week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Founders ── -->
+<section id="founders" class="section section-alt" aria-labelledby="founders-heading">
+  <div class="container fade-in">
+    <p class="eyebrow">Founders</p>
+    <h2 id="founders-heading">Founded by Gabriel and Stephanie Braslavsky.</h2>
+    <p class="founders-intro">Legato Labs was founded by Gabriel Braslavsky and Stephanie Braslavsky to build practical tools for the everyday coordination that families and busy households manage behind the scenes.</p>
+    <div class="founder-cards">
+      <article class="founder-card">
+        <div class="founder-initial" aria-hidden="true">G</div>
+        <h3 class="founder-name">Gabriel Braslavsky</h3>
+        <p class="founder-bio">Gabriel brings software engineering leadership, product development, and AI-driven technology strategy experience to Legato Labs. He focuses on building practical tools that turn complex workflows into simple, useful products.</p>
+      </article>
+      <article class="founder-card">
+        <div class="founder-initial" style="background: var(--bg-blue);" aria-hidden="true">S</div>
+        <h3 class="founder-name">Stephanie Braslavsky</h3>
+        <p class="founder-bio">Stephanie brings operations, productivity, and real-world household coordination perspective to Legato Labs. She helps shape products around practical routines, clear workflows, and the needs of busy families.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── Beta Form ── -->
+<section id="beta" class="section" aria-labelledby="beta-heading">
+  <div class="container">
+    <div class="beta-layout fade-in">
+      <p class="eyebrow" style="text-align:center;">Beta access</p>
+      <h2 id="beta-heading">Interested in StayOnTop?</h2>
+      <p class="beta-body">StayOnTop is currently in private beta. Share your email and we'll follow up when we're ready to invite more families.</p>
+      <form id="betaForm" novalidate aria-label="Request StayOnTop beta access">
+        <div class="form-row">
+          <label for="emailInput" class="sr-only">Email address</label>
+          <input type="email" id="emailInput" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required aria-required="true" aria-describedby="emailError">
+          <button type="submit" class="btn-primary form-submit" id="submitBtn">Request beta access</button>
+        </div>
+        <p id="emailError" class="form-error-msg" role="alert" aria-live="polite"></p>
+        <p class="form-privacy">We'll only use your email to follow up about StayOnTop beta access. <a href="/privacy" target="_blank">See our Privacy Policy.</a></p>
+      </form>
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">Thanks — we'll be in touch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact" class="section section-navy" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-content fade-in">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-heading">Contact Legato Labs</h2>
+      <p class="contact-body">For questions about Legato Labs or StayOnTop, reach out any time.</p>
+      <a href="mailto:contact@legato-labs.com" class="contact-email">contact@legato-labs.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="wordmark">Legato Labs</a>
+        <p class="footer-tagline">Productivity tools for busy households and families.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#founders">Founders</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#product">StayOnTop</a></li>
+            <li><a href="https://stayontop.app" target="_blank" rel="noopener noreferrer">Visit StayOnTop ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Legato Labs LLC. All rights reserved.</p>
+      <p class="footer-copy">United States</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    mobileNav.style.display = isOpen ? 'flex' : 'none';
+  });
+
+  // Close mobile nav on link click
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      mobileNav.style.display = 'none';
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Beta form
+  const form = document.getElementById('betaForm');
+  const emailInput = document.getElementById('emailInput');
+  const submitBtn = document.getElementById('submitBtn');
+  const formSuccess = document.getElementById('formSuccess');
+  const emailError = document.getElementById('emailError');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    emailError.style.display = 'none';
+    emailInput.classList.remove('error');
+
+    if (!email || !emailRegex.test(email)) {
+      emailError.textContent = 'Please enter a valid email address.';
+      emailError.style.display = 'block';
+      emailInput.classList.add('error');
+      emailInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    try {
+      // Simulate submission (replace with real endpoint)
+      await new Promise(resolve => setTimeout(resolve, 900));
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+    } catch {
+      emailError.textContent = 'Something went wrong. Please try again or email contact@legato-labs.com.';
+      emailError.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request beta access';
+    }
+  });
+</script>
+</body>
+</html>
